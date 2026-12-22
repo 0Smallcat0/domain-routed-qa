@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it.
+title: Domain-routed question answering over PDFs
+type: software
+authors:
+  - family-names: Tsai
+    given-names: Chih-Chun
+    affiliation: Department of Mechanical Engineering, National Cheng Kung University
+license: MIT
+version: 1.0.0
+date-released: "2026-12-23"
+repository-code: https://github.com/0Smallcat0/domain-routed-qa

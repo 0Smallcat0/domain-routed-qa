@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 454" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Architecture: a domain router sends each question to the facility path or the paper path</title>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5b6775"/></marker></defs>
+<style>.t{font-size:18px;font-weight:600;text-anchor:middle}.s{font-size:14px;fill:#5b6775;text-anchor:middle}</style>
+<rect width="1180" height="454" fill="#ffffff"/>
+<rect x="20" y="20" width="170" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="105.0" y="44.0" class="t" fill="#1d2733">PDF corpus</text>
+<text x="105.0" y="63.0" class="s">text and tables,</text>
+<text x="105.0" y="80.0" class="s">parallel workers</text>
+<rect x="240" y="20" width="230" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="355.0" y="44.0" class="t" fill="#1d2733">Index</text>
+<text x="355.0" y="63.0" class="s">BM25 + dense passages,</text>
+<text x="355.0" y="80.0" class="s">document heads and names</text>
+<path d="M190 57 L238 57" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="20" y="190" width="130" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="85.0" y="232.0" class="t" fill="#1d2733">Question</text>
+<rect x="200" y="175" width="190" height="104" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="295.0" y="205.0" class="t" fill="#1d2733">Domain router</text>
+<text x="295.0" y="224.0" class="s">evidence from the</text>
+<text x="295.0" y="241.0" class="s">retrieved documents,</text>
+<text x="295.0" y="258.0" class="s">not only the wording</text>
+<rect x="450" y="135" width="210" height="74" rx="4" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="555.0" y="159.0" class="t" fill="#1f5fa8">Facility path</text>
+<text x="555.0" y="178.0" class="s">hypothetical answer 0.7,</text>
+<text x="555.0" y="195.0" class="s">40 or 56 passages graded</text>
+<rect x="450" y="245" width="210" height="74" rx="4" fill="#fdf3ea" stroke="#b4540a" stroke-width="1.6"/>
+<text x="555.0" y="269.0" class="t" fill="#b4540a">Paper path</text>
+<text x="555.0" y="288.0" class="s">hypothetical answer 0.4,</text>
+<text x="555.0" y="305.0" class="s">56 passages graded</text>
+<rect x="720" y="175" width="190" height="104" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="815.0" y="205.0" class="t" fill="#1d2733">Graded relevance</text>
+<text x="815.0" y="224.0" class="s">P(Yes) per passage,</text>
+<text x="815.0" y="241.0" class="s">keep P &gt;= 0.1,</text>
+<text x="815.0" y="258.0" class="s">strongest text last</text>
+<rect x="970" y="175" width="190" height="104" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="1065.0" y="205.0" class="t" fill="#1d2733">Answer</text>
+<text x="1065.0" y="224.0" class="s">calculator check,</text>
+<text x="1065.0" y="241.0" class="s">one revision if needed,</text>
+<text x="1065.0" y="258.0" class="s">quoted source line</text>
+<rect x="200" y="360" width="190" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="295.0" y="384.0" class="t" fill="#1d2733">Offline search</text>
+<text x="295.0" y="403.0" class="s">genetic algorithm over</text>
+<text x="295.0" y="420.0" class="s">two router thresholds</text>
+<rect x="720" y="360" width="440" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
+<text x="940.0" y="384.0" class="t" fill="#1d2733">Time governor</text>
+<text x="940.0" y="403.0" class="s">less grading, context and text when behind schedule,</text>
+<text x="940.0" y="420.0" class="s">extractive answers 300 s before the limit</text>
+<path d="M150 227 L198 227" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M295 94 L295 173" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M470 57 L815 57 L815 173" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M390 227 L420 227 L420 172 L448 172" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M390 227 L420 227 L420 282 L448 282" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M660 172 L690 172 L690 227 L718 227" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M660 282 L690 282 L690 227 L718 227" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M910 227 L968 227" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M295 360 L295 281" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M815 360 L815 281" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M1065 360 L1065 281" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</svg>

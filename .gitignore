@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+submission/embed_model/
+submission.zip
