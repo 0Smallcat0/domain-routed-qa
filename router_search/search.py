@@ -1,4 +1,7 @@
-"""Offline genetic search of the two router thresholds, and a map of the whole search space.
+"""A check of the two router thresholds: every setting of the grid, and a genetic search over it.
+
+All 112 settings route the 25 sample questions correctly, so the thresholds need no search. The
+submission uses (1.0, 4), set by hand.
 
     python router_search/search.py            uses features.json (runs in about a second)
 

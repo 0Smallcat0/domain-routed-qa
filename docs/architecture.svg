@@ -38,9 +38,9 @@
 <text x="1065.0" y="241.0" class="s">one revision if needed,</text>
 <text x="1065.0" y="258.0" class="s">quoted source line</text>
 <rect x="200" y="360" width="190" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
-<text x="295.0" y="384.0" class="t" fill="#1d2733">Offline search</text>
-<text x="295.0" y="403.0" class="s">genetic algorithm over</text>
-<text x="295.0" y="420.0" class="s">two router thresholds</text>
+<text x="295.0" y="384.0" class="t" fill="#1d2733">Two thresholds</text>
+<text x="295.0" y="403.0" class="s">set by hand, checked</text>
+<text x="295.0" y="420.0" class="s">on 25 sample questions</text>
 <rect x="720" y="360" width="440" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="940.0" y="384.0" class="t" fill="#1d2733">Time governor</text>
 <text x="940.0" y="403.0" class="s">less grading, context and text when behind schedule,</text>

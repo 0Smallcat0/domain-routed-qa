@@ -12,7 +12,7 @@ The idea: **decide first which kind of question it is, from the evidence it retr
 | Phase 1, private leaderboard | 64.58, 10th |
 | Public leaderboard, best | 71.43 in 1,502 s (limit 3,600 s) |
 
-The score is domain-balanced accuracy: the mean of the accuracies on facility and on paper questions.
+The score is domain-balanced accuracy: the mean of the accuracies on facility and on paper questions. The final version was chosen on these same 50 public questions, so 71.43 is too high an estimate; the private leaderboard gave 64.58.
 
 ## How it works
 
@@ -50,7 +50,7 @@ For another domain, change the vocabulary in `dsqa/router.py` and the two prompt
 
 ## What each change did
 
-The public leaderboard has 50 questions, and running the same file again gave the same score. The scores show that 15 questions are on the facility and 35 on papers, so `7 x facility + 3 x papers = 2.1 x score`, and a single change can be read as a number of answers.
+The public leaderboard has 50 questions, and running the same file again gave the same score. The scores show that 15 questions are on the facility and 35 on papers, so `7 x facility + 3 x papers = 2.1 x score`, and the difference between two scores gives a net change in correct answers. Gains and losses inside it can cancel.
 
 | Version | Score | Facility / papers correct | Time (s) |
 |---|---|---|---|
@@ -70,15 +70,16 @@ Tried and not kept:
 | Reason first, then answer | 63.81 | 67.14 |
 | Style prompt on the paper path | 64.29 | 67.14 |
 | Hypothetical-answer weight 1.0 on papers | 67.14 | 68.57 |
+| Hypothetical-answer weight 0.2 on papers | 67.14 | 70.00 |
 | 72 instead of 56 passages graded on the facility path | 66.67 | 70.00 |
 
-**Router search.** On the 25 sample questions of the starter kit, the best document has 2.56 to 9.02 physics terms per 1,000 characters for facility questions and 0.00 to 0.02 for paper questions. The genetic search finds the thresholds (1.0, 5) in its first generation. All 112 settings of the search space route 25 of 25 questions correctly, and the entry uses (1.0, 4).
+**Router thresholds.** All 112 settings of the two thresholds route 25 of the 25 sample questions of the starter kit correctly, so the thresholds need no search. The entry uses (1.0, 4), set by hand. The gap is wide: the best document has 2.56 to 9.02 physics terms per 1,000 characters for facility questions and 0.00 to 0.02 for paper questions. The genetic search in `router_search/` is there only as a check; it returns (1.0, 5) in its first generation.
 
 ## What is in here
 
 ```
 submission/       main.py, build.sh and the package dsqa/
-router_search/    the genetic search and the features it reads (numbers only)
+router_search/    a check of the two thresholds and the features it reads (numbers only)
 tests/            smoke test with invented PDFs and a stand-in model
 docs/             architecture figure and the script that draws it
 ```

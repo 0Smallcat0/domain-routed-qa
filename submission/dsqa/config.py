@@ -47,7 +47,7 @@ CALC_TOLERANCE = 0.01        # relative error above which a stated result counts
 ALPHA_CUT = 0.10             # passages with P(Yes) below this leave the context ...
 KEEP_MIN = 10                # ... but only when at least this many passages are above it
 
-# domain router; both thresholds were searched offline (see router_search/)
+# domain router; both thresholds were set by hand (router_search/ checks them)
 DOC_DENSITY = 1.0     # vocabulary hits per 1000 characters above which a document is a physics document
 VOTE_PASSAGES = 8     # best retrieved passages that vote
 VOTE_MIN = 4          # votes from physics documents that make a facility question
