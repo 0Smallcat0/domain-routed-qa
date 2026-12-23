@@ -39,12 +39,12 @@
 <text x="1065.0" y="258.0" class="s">quoted source line</text>
 <rect x="200" y="360" width="190" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="295.0" y="384.0" class="t" fill="#1d2733">Two thresholds</text>
-<text x="295.0" y="403.0" class="s">set by hand, checked</text>
-<text x="295.0" y="420.0" class="s">on 25 sample questions</text>
+<text x="295.0" y="403.0" class="s">set by hand; decide none</text>
+<text x="295.0" y="420.0" class="s">of 25 sample questions</text>
 <rect x="720" y="360" width="440" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="940.0" y="384.0" class="t" fill="#1d2733">Time governor</text>
-<text x="940.0" y="403.0" class="s">less grading, context and text when behind schedule,</text>
-<text x="940.0" y="420.0" class="s">extractive answers 300 s before the one-hour limit</text>
+<text x="940.0" y="403.0" class="s">behind schedule: less grading and text, no model check or revision;</text>
+<text x="940.0" y="420.0" class="s">extractive answers from 310 s before the one-hour limit</text>
 <path d="M150 227 L198 227" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
 <path d="M295 94 L295 173" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
 <path d="M470 57 L815 57 L815 173" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>

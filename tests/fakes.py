@@ -1,5 +1,5 @@
-"""A stand-in language model and three small invented PDFs, so that the whole pipeline can run
-without a GPU, without model weights and without any competition data."""
+"""A stand-in language model and three small invented PDFs, so that the pipeline (without
+the dense index) can run without a GPU, without model weights and without any competition data."""
 import re
 from types import SimpleNamespace
 

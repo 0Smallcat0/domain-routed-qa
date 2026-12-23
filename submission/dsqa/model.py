@@ -87,7 +87,7 @@ def generate_raw(res, system, user, max_new_tokens):
 
 def chat(res, msgs, max_new_tokens):
     """Greedy decoding of the next assistant turn, cut off at the hard stop
-    (max_time counts prefill too). Every model call goes through here."""
+    (max_time counts prefill too). Every generated text comes from here; grading reads the logits itself."""
     left = time_left()
     if left <= MIN_MODEL_SECONDS:
         raise OutOfTime()

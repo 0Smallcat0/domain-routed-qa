@@ -14,11 +14,11 @@ SUBMISSION_DIR = Path(__file__).resolve().parent.parent
 EMBED_DIR = SUBMISSION_DIR / "embed_model"   # BAAI/bge-base-en-v1.5, fetched by build.sh
 
 # ── budgets ────────────────────────────────────────────────────────────────
-UNIT_MAX_CHARS = 700        # paragraph units longer than this are split
+UNIT_MAX_CHARS = 700        # paragraph units longer than this are split between sentences
 UNIT_MIN_CHARS = 160        # shorter units are merged with the next one
 PASSAGE_CHARS = 1000        # target passage size for retrieval
 RERANK_PASSAGE_CHARS = 1300  # passage text shown to the LLM grader
-TABLE_UNIT_CHARS = 1200      # tables are split by rows into units of at most this size
+TABLE_UNIT_CHARS = 1200      # tables are split by rows into units of about this size
 TABLE_WORKERS = 12           # background processes for table extraction
 TABLE_PHASE_SECONDS = 200.0  # tables not extracted this long after start are skipped
 RERANK_BATCH = 8
@@ -32,7 +32,7 @@ HYDE_TOKENS = 110            # length of the hypothetical passage used as a seco
 PER_QUESTION_SECONDS = 60.0  # schedule used by the time governor
 EXPECTED_QUESTIONS = 50      # public leaderboard = 50% of a 100-question set
 # Hard stop in wall-clock seconds from start, 300 s below the limits (public 1 h,
-# private 2 h). The model is not called after it; generation is cut off at it.
+# private 2 h). The model is not called in the last MIN_MODEL_SECONDS before it; generation is cut off shortly before it.
 # More than EXPECTED_QUESTIONS questions means the private run.
 HARD_STOP_SECONDS = {"public": 3300.0, "private": 6900.0}
 MIN_MODEL_SECONDS = 10.0     # below this much time left, the model is not called

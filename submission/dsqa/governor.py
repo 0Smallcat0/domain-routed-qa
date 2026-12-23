@@ -1,7 +1,7 @@
 """Time governor: one clock for the whole run.
 
 The work per question shrinks when the run falls behind its schedule (normal -> hurry -> panic),
-and a hard stop below the wall-clock limit bounds the run, so that every question gets an answer.
+and a hard stop below the wall-clock limit bounds the run, so that late questions still get an extractive answer.
 """
 import os
 import time

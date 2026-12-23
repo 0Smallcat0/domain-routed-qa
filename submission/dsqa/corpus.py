@@ -94,7 +94,7 @@ def parse_corpus(corpus_dir, pdfs=None):
     log(f"found {len(pdfs)} PDFs")
     if not pdfs:
         return []
-    deadline = T0 + PARSE_DEADLINE_SECONDS  # one budget for the first pass and all retries
+    deadline = T0 + PARSE_DEADLINE_SECONDS  # one budget for the first pass and all retries; a PDF that hangs can use it up
     results = {}
     try:
         n_workers = max(1, min(24, (os.cpu_count() or 4) - 2, len(pdfs)))

@@ -16,7 +16,7 @@ _CALC_CONSTS = {"pi": math.pi, "e": math.e}
 
 def safe_eval(expr):
     """Value of an arithmetic expression (numbers, + - * / ** %, a few math
-    functions); anything else raises ValueError. Expressions without an
+    functions); anything else raises an exception. Expressions without an
     operation (a bare number) are not calculations and raise too."""
     tree = ast.parse(expr, mode="eval")
     ops = {"n": 0}
@@ -134,9 +134,10 @@ def _listed_in_draft(stated, draft):
 
 def calc_errors(listing, draft, by_rounding):
     """Lines 'CALC: <expression> = <stated result>' whose stated result the
-    calculator contradicts. A result off by exactly a unit or percent factor
-    (10^±2, 10^±3, 10^±6) counts as a conversion, not an error, whether or not a unit
-    is written, so a slip of exactly that size is not detected.
+    calculator contradicts. A result off by a unit or percent factor
+    (10^±2, 10^±3, 10^±6, within 0.5 %) counts as a conversion, not an error, whether or
+    not a unit is written, so a slip of that size is not detected.
+    Without by_rounding a difference up to 1e-12 passes too, so results that small are not checked.
 
     by_rounding: the stated result must match to its own digits and must occur in the draft;
     otherwise a relative error up to CALC_TOLERANCE passes."""

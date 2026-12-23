@@ -1,6 +1,6 @@
 """Runs the whole pipeline on three invented PDFs with a stand-in model.
 
-    python tests/test_smoke.py        (or: python -m pytest tests)
+    python tests/test_smoke.py        (or, after pip install pytest: python -m pytest tests)
 
 No GPU, no model weights, no internet and no competition data. Takes a few seconds.
 """
