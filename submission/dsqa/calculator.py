@@ -135,7 +135,8 @@ def _listed_in_draft(stated, draft):
 def calc_errors(listing, draft, by_rounding):
     """Lines 'CALC: <expression> = <stated result>' whose stated result the
     calculator contradicts. A result off by exactly a unit or percent factor
-    (10^±2, 10^±3, 10^±6) counts as a conversion, not an error.
+    (10^±2, 10^±3, 10^±6) counts as a conversion, not an error, whether or not a unit
+    is written, so a slip of exactly that size is not detected.
 
     by_rounding: the stated result must match to its own digits and must occur in the draft;
     otherwise a relative error up to CALC_TOLERANCE passes."""

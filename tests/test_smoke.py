@@ -88,11 +88,10 @@ def test_calculator():
     assert not calc_errors("CALC: 3 / 4 = 75 %", "it is 75 %", by_rounding=False)   # percent, not an error
 
 
-def test_router_search_reproduces_the_paper():
+def test_router_thresholds_reproduce_the_paper():
     import json
     features = json.loads((ROOT / "router_search" / "features.json").read_text(encoding="utf-8"))
-    best, history = search.genetic_search(features)
-    assert best == (1.0, 5) and history.index(best) == 1
+    assert not any(search.is_facility(f, *search.MANUAL) for f in features if not f["label"])
     assert all(search.routed_correctly(features, (d, v)) == 25 for d in search.DENSITIES for v in search.VOTES)
 
 

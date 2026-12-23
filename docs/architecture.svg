@@ -16,9 +16,9 @@
 <text x="85.0" y="232.0" class="t" fill="#1d2733">Question</text>
 <rect x="200" y="175" width="190" height="104" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="295.0" y="205.0" class="t" fill="#1d2733">Domain router</text>
-<text x="295.0" y="224.0" class="s">evidence from the</text>
-<text x="295.0" y="241.0" class="s">retrieved documents,</text>
-<text x="295.0" y="258.0" class="s">not only the wording</text>
+<text x="295.0" y="224.0" class="s">rules on the words</text>
+<text x="295.0" y="241.0" class="s">and the documents;</text>
+<text x="295.0" y="258.0" class="s">model if none fires</text>
 <rect x="450" y="135" width="210" height="74" rx="4" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.6"/>
 <text x="555.0" y="159.0" class="t" fill="#1f5fa8">Facility path</text>
 <text x="555.0" y="178.0" class="s">hypothetical answer 0.7,</text>
@@ -35,7 +35,7 @@
 <rect x="970" y="175" width="190" height="104" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="1065.0" y="205.0" class="t" fill="#1d2733">Answer</text>
 <text x="1065.0" y="224.0" class="s">calculator check,</text>
-<text x="1065.0" y="241.0" class="s">one revision if needed,</text>
+<text x="1065.0" y="241.0" class="s">up to two revisions,</text>
 <text x="1065.0" y="258.0" class="s">quoted source line</text>
 <rect x="200" y="360" width="190" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="295.0" y="384.0" class="t" fill="#1d2733">Two thresholds</text>
@@ -44,7 +44,7 @@
 <rect x="720" y="360" width="440" height="74" rx="4" fill="#ffffff" stroke="#1d2733" stroke-width="1.6"/>
 <text x="940.0" y="384.0" class="t" fill="#1d2733">Time governor</text>
 <text x="940.0" y="403.0" class="s">less grading, context and text when behind schedule,</text>
-<text x="940.0" y="420.0" class="s">extractive answers 300 s before the limit</text>
+<text x="940.0" y="420.0" class="s">extractive answers 300 s before the one-hour limit</text>
 <path d="M150 227 L198 227" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
 <path d="M295 94 L295 173" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>
 <path d="M470 57 L815 57 L815 173" fill="none" stroke="#5b6775" stroke-width="1.8" marker-end="url(#a)"/>

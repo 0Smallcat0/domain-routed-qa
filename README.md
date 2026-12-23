@@ -2,7 +2,7 @@
 
 This system placed **5th in the IEEE CIS 2026 Technical Challenge on Domain-Specific Question Answering with LLMs**. It answers expert questions over a mixed collection of PDFs: documents of the IFMIF-DONES neutron source, AI research papers, and distractors. It runs offline on one GPU with a fixed language model, Olmo-3.1-32B-Instruct, and no fine-tuning.
 
-The idea: **decide first which kind of question it is, from the evidence it retrieves and not only from its words.** A question can be about an accelerator facility without naming it. The documents it retrieves show it. Each kind then gets its own answer path, so one path can be improved without disturbing the other.
+The idea: **decide first which kind of question it is, from its words and from the documents it retrieves.** A question can be about an accelerator facility without naming it. The documents it retrieves show it. Each kind then gets its own answer path, so one path can be changed without changing the other.
 
 ![Architecture](docs/architecture.svg)
 
@@ -16,11 +16,11 @@ The score is domain-balanced accuracy: the mean of the accuracies on facility an
 
 ## How it works
 
-1. **Index** (once per run). PyMuPDF reads the PDFs in parallel worker processes and rebuilds tables row by row. Passages of about 1,000 characters go into BM25 and a dense index (bge-base-en-v1.5).
-2. **Route.** Six cues are combined: wording, facility names in the retrieved documents, the density of physics terms in the best document, and the votes of the eight best passages.
+1. **Index** (once per run). PyMuPDF reads the PDFs in parallel worker processes. On pages that name a table, within 8 s per PDF, tables become rows of text. Passages, filled to about 1,000 characters, go into BM25 and a dense index (bge-base-en-v1.5).
+2. **Route.** Rules are tried in turn, and the first that fires sends the question to the facility path: facility names or physics terms in the question, facility names in the retrieved documents, the density of physics terms in the best document, and the votes of the eight best passages. One term such as `fusion` or `accelerator` is enough. If nothing fires, the language model names the field in one word.
 3. **Retrieve.** Ranks for the question and for a hypothetical answer (HyDE) are fused. The hypothetical answer weighs 0.7 on the facility path and 0.4 on the paper path.
-4. **Grade.** The language model is asked whether a passage helps. Its probability of "Yes" is the relevance degree; passages below 0.1 are left out once ten others qualify.
-5. **Answer.** The strongest document is placed next to the question. If the draft contains a calculation, a small calculator recomputes every step, and only a wrong or missing answer is written again.
+4. **Grade.** The language model is asked whether a passage helps. It reads the first 1,300 characters; its probability of "Yes" is the relevance degree; passages below 0.1 are left out once ten others qualify.
+5. **Answer.** The strongest document is placed next to the question. A draft that declines to answer is asked again. If it contains a calculation, the model lists its steps, a small calculator recomputes the listed ones, and a wrong result causes one rewrite. A difference of exactly 100, 1,000 or 1,000,000 times is taken as a change of unit, so an error of that size passes.
 6. **Finish.** A quoted source line is added without a model call, and a time governor cuts the work per question when the run falls behind.
 
 ## Run it
@@ -46,11 +46,11 @@ cd submission
 python -c "import main; print(main.answer('Your question?', '/path/to/pdfs', 'allenai/Olmo-3.1-32B-Instruct'))"
 ```
 
-For another domain, change the vocabulary in `dsqa/router.py` and the two prompts in `dsqa/prompts.py`. Then check the routing with `router_search/features.py`. All numbers are in `dsqa/config.py`.
+For another domain, change the word lists in `dsqa/router.py` (and `GENERIC_NAMES` in `dsqa/retrieval.py`) and the domain texts in `dsqa/prompts.py`, including the prompts for the hypothetical answer and the router's model check. `router_search/features.py` writes what the router sees for your corpus and labelled questions, without tables; compare it with your labels. Most budgets are in `dsqa/config.py`; other constants sit beside the code that uses them.
 
 ## What each change did
 
-The public leaderboard has 50 questions, and running the same file again gave the same score. The scores show that 15 questions are on the facility and 35 on papers, so `7 x facility + 3 x papers = 2.1 x score`, and the difference between two scores gives a net change in correct answers. Gains and losses inside it can cancel.
+The public leaderboard has 50 questions, and running the same file again gave the same score. The scores fit 15 questions on one domain and 35 on the other; we read the 15 as the facility from diagnostic submissions, so `7 x facility + 3 x papers = 2.1 x score`, and the difference between two scores gives a net change in correct answers. Gains and losses inside it can cancel. The counts below are worked out this way, not reported by the leaderboard.
 
 | Version | Score | Facility / papers correct | Time (s) |
 |---|---|---|---|
@@ -73,13 +73,13 @@ Tried and not kept:
 | Hypothetical-answer weight 0.2 on papers | 67.14 | 70.00 |
 | 72 instead of 56 passages graded on the facility path | 66.67 | 70.00 |
 
-**Router thresholds.** All 112 settings of the two thresholds route 25 of the 25 sample questions of the starter kit correctly, so the thresholds need no search. The entry uses (1.0, 4), set by hand. The gap is wide: the best document has 2.56 to 9.02 physics terms per 1,000 characters for facility questions and 0.00 to 0.02 for paper questions. The genetic search in `router_search/` is there only as a check; it returns (1.0, 5) in its first generation.
+**Router thresholds.** On the 25 sample questions of the starter kit, all 112 settings of the two thresholds give the same result: the rules send all 10 facility questions to the facility path and fire on none of the 15 paper questions. In a run those 15 go to the model's one-word check, which this test does not include. So the sample cannot tell the settings apart; (1.0, 4) was set by hand. The gap is wide: the best document has 2.56 to 9.02 physics terms per 1,000 characters for facility questions and 0.00 to 0.02 for paper questions.
 
 ## What is in here
 
 ```
 submission/       main.py, build.sh and the package dsqa/
-router_search/    a check of the two thresholds and the features it reads (numbers only)
+router_search/    a check of all threshold settings and the features it reads (numbers only)
 tests/            smoke test with invented PDFs and a stand-in model
 docs/             architecture figure and the script that draws it
 ```

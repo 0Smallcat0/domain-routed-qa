@@ -1,4 +1,6 @@
-"""Every tunable number of the system, and the two answer paths.
+"""The budgets and thresholds of the system, and the two answer paths.
+
+Some constants sit beside the code that uses them (retrieval.py, pipeline.py, sources.py, pdf_worker.py).
 
 The facility path and the paper path run the same code (pipeline.answer_on_path); what differs
 between them is written down in one place, the two PathConfig objects at the end of this file.
